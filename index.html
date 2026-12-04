@@ -176,6 +176,7 @@
       <a href="#publications">Publications</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
+      <a href="#leadership">Leadership</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -306,176 +307,25 @@
   </section>
 
   <section id="education" aria-labelledby="edu-h">
-    <h2 id="edu-h">Education and leadership</h2>
+    <h2 id="edu-h">Education</h2>
     <div class="entry-block">
       <div class="entry"><h3>B.Sc. in Mechanical Engineering</h3><span class="when">May 2023 – June 2027 (expected)</span></div>
       <p class="meta">Dept. of Mechanical and Production Engineering (MPE), Ahsanullah University of Science and Technology (AUST)</p>
       <p class="coursework">Relevant coursework: Fluid Mechanics, Heat and Mass Transfer, Thermodynamics, Multivariable Calculus, Differential Equations, Linear Algebra, Engineering Mathematics, Programming (C).</p>
     </div>
-    <div class="entry-block">
-      <div class="entry"><h3>Co-Founder, AUST Applied Simulation and Modeling Lab (AASML)</h3><span class="when">September 2025 – present</span></div>
-      <p class="meta"><a href="https://www.aasmlab.org/" target="_blank" rel="noopener">aasmlab.org</a> · Dhaka, Bangladesh</p>
-      <p>Co-founded a student-run, faculty-advised modelling and simulation research group open to all department students. Organised workshops and webinars on computational research methods and graduate-school preparation, and mentor junior students in ANSYS Fluent, meshing, and technical writing.</p>
-    </div>
+  </section>
+
+  <section id="leadership" aria-labelledby="leadership-h">
+    <h2 id="leadership-h">Leadership and service</h2>
     <div class="entry-block">
       <div class="entry"><h3>Additional Secretary, IMechE AUST Student Chapter</h3><span class="when">July 2026 – present</span></div>
       <p class="meta">Dhaka, Bangladesh</p>
-      <p>Lead the communication team and manage sponsor relations; organised <a href="https://www.facebook.com/share/p/1DuYH6hJbx/" target="_blank" rel="noopener">Mechnoverse: Beyond Gears and Gravity</a> (August 2026), a national engineering event bringing student engineering teams to AUST for an exhibition, business case competition, and panel discussion.</p>
+      <p>Lead the communication team and manage sponsor relations; organised <a href="https://www.facebook.com/share/p/1DuYH6hJbx/" target="_blank" rel="noopener">Mechnoverse: Beyond Gears and Gravity</a> (August 2026), a national event that brought internationally recognised student engineering teams to AUST for an exhibition, a business case competition and a panel discussion.</p>
+    </div>
+    <div class="entry-block">
+      <div class="entry"><h3>Co-Founder, AUST Applied Simulation and Modeling Lab (AASML)</h3><span class="when">September 2025 – present</span></div>
+      <p class="meta"><a href="https://www.aasmlab.org/" target="_blank" rel="noopener">aasmlab.org</a> · Dhaka, Bangladesh</p>
+      <p>Co-founded a student-run, faculty-advised modelling and simulation research group open to all department students. Organise workshops and webinars on computational research methods and graduate-school preparation, and mentor junior students in ANSYS Fluent, meshing and technical writing.</p>
     </div>
   </section>
-
-</main>
-
-<footer id="contact">
-  <div class="wrap">
-    <p>Contact: <a href="mailto:prithuldas25@gmail.com">prithuldas25@gmail.com</a> · (+880) 1812-901791 · Dhaka, Bangladesh (GMT+6).</p>
-    <p>Last updated December 2026.</p>
-  </div>
-</footer>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
-
-<script>
-  // Nav hairline appears once the page scrolls.
-  const nav = document.getElementById('nav');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
-
-  // Images sit next to index.html; try .png, then .jpg, then .jpeg; hide if none exists.
-  const EXTS = ['.png', '.jpg', '.jpeg'];
-  function loadImg(el, name) {
-    let i = 0;
-    el.onerror = () => {
-      i++;
-      if (i < EXTS.length) el.src = encodeURI(name + EXTS[i]);
-      else { el.onerror = null; el.closest('figure').classList.add('img-missing'); }
-    };
-    el.src = encodeURI(name + EXTS[0]);
-  }
-  document.querySelectorAll('img[data-src]').forEach(el => loadImg(el, el.dataset.src));
-
-  // RTI video: plays (muted) only while on screen; hidden if the file is missing.
-  const vid = document.getElementById('rti-video');
-  if (vid) {
-    vid.addEventListener('error', () => vid.closest('figure').classList.add('img-missing'));
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); },
-                               { threshold: 0.5 }).observe(vid);
-    }
-  }
-
-  // RMI video: same behaviour as the RTI video.
-  const rmiVid = document.getElementById('rmi-video');
-  if (rmiVid) {
-    rmiVid.addEventListener('error', () => rmiVid.closest('figure').classList.add('img-missing'));
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { e.isIntersecting ? rmiVid.play().catch(() => {}) : rmiVid.pause(); },
-                               { threshold: 0.5 }).observe(rmiVid);
-    }
-  }
-
-  // Lightbox.
-  const lb = document.getElementById('lightbox');
-  document.addEventListener('click', e => {
-    const t = e.target;
-    if (t.matches('img[data-zoom]') && t.src) { lb.firstElementChild.src = t.src; lb.firstElementChild.alt = t.alt; lb.classList.add('open'); }
-    else if (lb.contains(t)) lb.classList.remove('open');
-  });
-  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
-
-  // Hero background: faint streamlines past a blunt body with a detached bow shock.
-  (function () {
-    const cv = document.getElementById('flow');
-    const ctx = cv.getContext('2d');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W, H, dpr, lines = [], shock = [], tracers = [], body, t0 = null;
-
-    function build() {
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const wide = W >= 720;
-      const R = Math.min(H * 0.16, wide ? 115 : 60);
-      body = { x: wide ? W - R * 0.55 : W + R * 0.45, y: H * 0.56, R };
-      const standoff = R * 0.36, curv = R * 2, slope = 0.45;
-      const shockX = y => {
-        const s = (y - body.y) / curv;
-        return body.x - R - standoff - curv * slope * (Math.sqrt(1 + s * s) - 1);
-      };
-
-      const vel = (x, y) => {               // potential flow past a cylinder (doublet + uniform)
-        const dx = x - body.x, dy = y - body.y, r2 = dx * dx + dy * dy, R2 = R * R;
-        const u = 1 - R2 * (dx * dx - dy * dy) / (r2 * r2);
-        const v = -2 * R2 * dx * dy / (r2 * r2);
-        return [u, v];
-      };
-
-      lines = [];
-      const n = wide ? 26 : 16;
-      for (let k = 0; k <= n; k++) {
-        const y0 = (k + 0.5) * H / (n + 1);
-        if (Math.abs(y0 - body.y) < R * 0.08) continue;
-        const pts = [[0, y0]];
-        let x = 0, y = y0;
-        const xs = shockX(y0);
-        while (x < xs && x < W) { x += 6; pts.push([Math.min(x, xs), y]); }
-        for (let i = 0; i < 900 && x < W + 10; i++) {
-          const [u, v] = vel(x, y), m = Math.hypot(u, v) || 1;
-          x += 4 * u / m; y += 4 * v / m;
-          if (Math.hypot(x - body.x, y - body.y) < R * 1.02) break;
-          pts.push([x, y]);
-        }
-        lines.push(pts);
-      }
-      shock = [];
-      for (let y = -20; y <= H + 20; y += 4) shock.push([shockX(y), y]);
-
-      tracers = still ? [] : Array.from({ length: wide ? 14 : 8 }, () => ({
-        line: Math.floor(Math.random() * lines.length), s: Math.random(), speed: 0.00025 + Math.random() * 0.0002
-      }));
-    }
-
-    function path(pts, frac) {
-      const last = Math.max(1, Math.floor(pts.length * frac));
-      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < last; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-      ctx.stroke();
-    }
-
-    function draw(ts) {
-      if (t0 === null) t0 = ts;
-      const frac = still ? 1 : Math.min(1, (ts - t0) / 1800);
-      const ease = 1 - Math.pow(1 - frac, 3);
-      ctx.clearRect(0, 0, W, H);
-
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(35,57,91,0.09)';
-      lines.forEach(p => path(p, ease));
-
-      ctx.strokeStyle = `rgba(35,57,91,${0.22 * ease})`;
-      ctx.lineWidth = 1.2;
-      path(shock, 1);
-
-      ctx.beginPath(); ctx.arc(body.x, body.y, body.R, 0, Math.PI * 2);
-      ctx.fillStyle = '#f4f6f8'; ctx.fill();
-      ctx.strokeStyle = `rgba(35,57,91,${0.18 * ease})`; ctx.lineWidth = 1; ctx.stroke();
-
-      if (frac >= 1) {
-        ctx.fillStyle = 'rgba(35,57,91,0.35)';
-        tracers.forEach(tr => {
-          tr.s += tr.speed; if (tr.s > 1) { tr.s = 0; tr.line = Math.floor(Math.random() * lines.length); }
-          const p = lines[tr.line], q = p[Math.floor(tr.s * (p.length - 1))];
-          ctx.beginPath(); ctx.arc(q[0], q[1], 1.3, 0, Math.PI * 2); ctx.fill();
-        });
-      }
-      if (!still) requestAnimationFrame(draw);
-    }
-
-    build();
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (still) draw(0); }, 150); });
-    requestAnimationFrame(draw);
-  })();
-</script>
-</body>
-</html>
+      <p>Lead the communication team and manage sponsor relations; organised <a href="https://www.facebook.com/share
