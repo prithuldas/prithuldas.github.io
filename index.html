@@ -407,12 +407,12 @@
       const R = Math.min(H * 0.21, wide ? 145 : 75);
       // Position the blunt forebody near the right edge of the hero
       body = { x: wide ? W - R * 0.35 : W + R * 0.45, y: H * 0.54, R };
-
-      // Detached hyperbolic bow shock ahead of the spherical-cap heat shield
-      const standoff = R * 0.30, curv = R * 1.55, slope = 0.48;
+      // Detached hyperbolic bow shock ahead of the spherical-cap heat shield,
+      // sweeping downstream (to the right) around the body
+      const standoff = R * 0.30, curv = R * 1.45, slope = 0.58;
       const shockX = y => {
         const s = (y - body.y) / curv;
-        return body.x - R - standoff - curv * slope * (Math.sqrt(1 + s * s) - 1);
+        return body.x - R - standoff + curv * slope * (Math.sqrt(1 + s * s) - 1);
       };
 
       // Smooth potential-like deflection around a blunt forebody with wake expansion
@@ -542,7 +542,8 @@
         ctx.stroke(capsulePath);
       }
 
-      // 6. Fluid particle tracers with trailing wakes (decelerate inside the shock layer)
+      // 6. Fluid particle tracers with trailing wakes & subtle thermal contour
+      // (shifts from Oxford blue in freestream to muted warm crimson near the heat shield)
       if (frac >= 0.85) {
         const alpha = Math.min(1, (frac - 0.85) / 0.15);
         tracers.forEach(tr => {
@@ -558,20 +559,61 @@
             tr.line = Math.floor(Math.random() * lines.length);
           }
 
-          // Draw subtle streamline wake behind each tracer
-          const tailLen = curr.post ? 6 : 10;
+          // Compute subtle thermal intensity: 0 in freestream, peaking near the nose/shock layer
+          let heat = 0;
+          if (curr.post) {
+            const distToNose = Math.hypot(curr.x - (body.x - body.R * 0.72), curr.y - body.y);
+            const inShockLayer = curr.x < body.x - body.R * 0.15;
+            if (inShockLayer) {
+              const proximity = Math.max(0, 1 - distToNose / (body.R * 1.15));
+              heat = Math.min(1, 0.35 + 0.65 * Math.pow(proximity, 1.15));
+            } else {
+              // Expansion & wake cooling (cyan -> muted green/teal)
+              const wakeProximity = Math.max(0, 1 - Math.abs(curr.y - body.y) / (body.R * 1.4));
+              heat = 0.22 + 0.28 * wakeProximity * Math.exp(-(curr.x - body.x) / (body.R * 2.2));
+            }
+          }
+
+          // CFD temperature contour stops (balanced saturation for clear legibility):
+          // 0.00: Deep Oxford blue [28, 56, 110] (freestream)
+          // 0.28: Clear cyan-blue [22, 148, 185] (outer shock / expansion)
+          // 0.52: Emerald/teal-green [38, 172, 108] (mid shock layer / wake)
+          // 0.78: Warm amber-orange [228, 140, 28] (inner shock layer)
+          // 1.00: Rich crimson-red [214, 45, 38] (stagnation zone)
+          const stops = [
+            [0.00, [28, 56, 110]],
+            [0.28, [22, 148, 185]],
+            [0.52, [38, 172, 108]],
+            [0.78, [228, 140, 28]],
+            [1.00, [214, 45, 38]]
+          ];
+          let r = 28, g = 56, b = 110;
+          for (let sIdx = 0; sIdx < stops.length - 1; sIdx++) {
+            const [t0, c0] = stops[sIdx];
+            const [t1, c1] = stops[sIdx + 1];
+            if (heat >= t0 && heat <= t1) {
+              const f = (heat - t0) / (t1 - t0);
+              r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
+              g = Math.round(c0[1] + (c1[1] - c0[1]) * f);
+              b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
+              break;
+            }
+          }
+
+          // Draw streamline wake behind each tracer
+          const tailLen = curr.post ? 8 : 12;
           const startIdx = Math.max(0, idx - tailLen);
           ctx.beginPath();
           ctx.moveTo(p[startIdx].x, p[startIdx].y);
           for (let j = startIdx + 1; j <= idx; j++) ctx.lineTo(p[j].x, p[j].y);
-          ctx.strokeStyle = `rgba(35, 57, 91, ${0.22 * alpha})`;
-          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(0.34 + 0.24 * heat) * alpha})`;
+          ctx.lineWidth = 1.5;
           ctx.stroke();
 
           // Tracer head
           ctx.beginPath();
-          ctx.arc(curr.x, curr.y, 1.4, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(35, 57, 91, ${0.42 * alpha})`;
+          ctx.arc(curr.x, curr.y, 1.85, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.58 + 0.28 * heat) * alpha})`;
           ctx.fill();
         });
       }
