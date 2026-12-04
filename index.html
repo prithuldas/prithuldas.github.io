@@ -77,16 +77,15 @@
   .role { font-size: 1.15rem; color: var(--muted); margin-bottom: 1.4rem; }
   .bio { max-width: 34rem; margin-bottom: 1.4rem; }
   .bio p + p { margin-top: 0.8rem; }
-  .status {
-    display: inline-block; font-size: 0.95rem; color: var(--accent);
-    border-left: 2px solid var(--accent); padding: 0.1rem 0 0.1rem 0.75rem; margin-bottom: 1.6rem;
+  .interests {
+    font-size: 0.95rem; color: var(--muted);
+    border-left: 2px solid var(--accent); padding: 0.1rem 0 0.1rem 0.75rem; margin-bottom: 1.4rem;
+    max-width: 34rem;
   }
+  .interests strong { color: var(--ink); font-weight: 600; }
   .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.98rem; }
 
-  /* Portrait. object-position slides the photo inside the square:
-     the second value controls up/down. 50% is centred (the old position);
-     smaller values drag the photo DOWN (more space above your head),
-     larger values drag it UP. */
+  /* Portrait */
   .portrait img {
     width: 9.5rem; height: 9.5rem; object-fit: cover; display: block;
     object-position: 50% 20%;
@@ -137,13 +136,14 @@
   .pub-group:first-of-type { margin-top: 0; }
   .me { font-weight: 600; }
 
-  .skills { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1.25rem; }
+  .skills { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.5rem 1.25rem; }
   .skills dt { color: var(--muted); }
   @media (max-width: 520px) { .skills { grid-template-columns: 1fr; gap: 0; } .skills dd { margin-bottom: 0.6rem; } }
 
   .entry { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
   .entry .when { color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
   .entry-block + .entry-block { margin-top: 1.6rem; }
+  .coursework { font-size: 0.95rem; color: var(--muted); margin-top: 0.35rem; }
 
   footer { margin-top: 3rem; padding: 2.5rem 0 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.92rem; }
 
@@ -187,11 +187,12 @@
     <div class="hero-grid">
       <div class="hero-text">
         <h1>Prithul Das</h1>
-        <p class="role">Mechanical engineering, Ahsanullah University of Science and Technology</p>
+        <p class="role">B.Sc. in Mechanical Engineering, Ahsanullah University of Science and Technology</p>
         <div class="bio">
-          <p>I work on computational fluid dynamics of high-speed flows. My undergraduate thesis uses OpenFOAM to study how Mach number and Atwood number shape Richtmyer–Meshkov-driven mixing under scramjet-relevant conditions. Before that I simulated hypersonic flow over the Orion heat shield and Rayleigh–Taylor instability.</p>
-          <p>I co-founded the AUST Applied Modelling and Simulation Lab, a student research group where we teach CFD and meshing to junior students.</p>
+          <p>I work on computational fluid dynamics of high-speed flows. My undergraduate thesis uses <em>detonationFoam</em> (OpenFOAM 8) to investigate whether a single shock crossing a scramjet fuel sheet adds enough Richtmyer–Meshkov-driven mixing to justify its total-pressure cost. Before that I simulated hypersonic aerothermodynamics over the Orion heat shield and benchmarked Rayleigh–Taylor instabilities.</p>
+          <p>I co-founded the AUST Applied Simulation and Modeling Lab (AASML), a student-run, faculty-advised research group where we teach CFD and meshing to junior students.</p>
         </div>
+        <p class="interests"><strong>Research interests:</strong> Shock-driven mixing (RMI, RTI), compressible-flow CFD, hypersonic aerothermodynamics, shock-capturing methods, CFD validation, scramjet mixing and combustion.</p>
         <p class="links">
           <a href="mailto:prithuldas25@gmail.com">prithuldas25@gmail.com</a>
           <a href="https://github.com/prithuldas" target="_blank" rel="noopener">GitHub</a>
@@ -211,11 +212,11 @@
   <section id="recent" aria-labelledby="recent-h">
     <h2 id="recent-h">Recent</h2>
     <ul class="news">
-      <li><time>Oct 2026</time><span>Two first-author papers submitted to the 10th BSME International Conference on Thermal Engineering (BSME-ICTE 2026), BUET.</span></li>
+      <li><time>2026</time><span>Paper on parametric sinusoidal heat-shield profiles for the Orion re-entry vehicle accepted for presentation at the 10th BSME International Conference on Thermal Engineering (BSME-ICTE 2026), BUET.</span></li>
       <li><time>Aug 2026</time><span>Organised <a href="https://www.facebook.com/share/p/1DuYH6hJbx/" target="_blank" rel="noopener">Mechnoverse: Beyond Gears and Gravity</a>, a national engineering event hosted by the IMechE AUST Student Chapter.</span></li>
-      <li><time>Jul 2026</time><span>Started my undergraduate thesis on Richtmyer–Meshkov-driven mixing in supersonic flows, supervised by Prof. Dr. Fazlar Rahman.</span></li>
-      <li><time>Dec 2025</time><span>Presented earth-tunnel heat exchanger measurements at APMEE 2025, Institution of Engineers, Bangladesh.</span></li>
-      <li><time>Sep 2025</time><span>Co-founded the AUST Applied Modelling and Simulation Lab (AASML).</span></li>
+      <li><time>Jul 2026</time><span>Started undergraduate thesis on instability-driven mixing in supersonic flows, supervised by Prof. Dr. Fazlar Rahman, and took on the role of Additional Secretary at IMechE AUST Student Chapter.</span></li>
+      <li><time>Dec 2025</time><span>Presented earth-tunnel heat exchanger measurements at APMEE 2025, Institution of Engineers, Bangladesh (IEB).</span></li>
+      <li><time>Sep 2025</time><span>Co-founded the AUST Applied Simulation and Modeling Lab (AASML).</span></li>
     </ul>
   </section>
 
@@ -224,11 +225,11 @@
 
     <article class="project">
       <h3>Instability-driven mixing in supersonic flows</h3>
-      <p class="meta">Undergraduate thesis, July 2026 – May 2027. Supervisor: <a href="https://www.aust.edu/mpe/faculty_member/dr_fazlar_rahman" target="_blank" rel="noopener">Prof. Dr. Fazlar Rahman</a></p>
+      <p class="meta">Undergraduate thesis, July 2026 – June 2027. Supervisor: <a href="https://www.aust.edu/mpe/faculty_member/dr_fazlar_rahman" target="_blank" rel="noopener">Prof. Dr. Fazlar Rahman</a></p>
       <ul>
-        <li>Building an OpenFOAM framework to study passive fuel–air mixing driven by the Richtmyer–Meshkov instability (RMI) under scramjet-relevant conditions.</li>
-        <li>Varying Mach number and Atwood number to measure interface growth rate, baroclinic vorticity deposition and mixing-layer development.</li>
-        <li>The validated case setup will be released as open source with the thesis.</li>
+        <li>Asking whether one shock crossing a scramjet fuel sheet adds enough Richtmyer–Meshkov (RMI) mixing to justify its total-pressure cost—evaluating H<sub>2</sub>, CH<sub>4</sub>, C<sub>2</sub>H<sub>4</sub>, and <em>n</em>-dodecane in hot air using <em>detonationFoam</em> (density-based, multi-species, shock-capturing solver on OpenFOAM 8).</li>
+        <li>Validated the solver across a 17-case set with a three-grid convergence study against the shock-tube experiments of Liang &amp; Luo (2022, shocked helium layer) and Luo et al. (2016, V-shaped air/SF<sub>6</sub> interface): wave speeds and arrival times matched within 2.2%, and interface phase-reversal time within 7–9%. Currently tracing a 16% slower post-reversal upstream interface growth observed across all grids.</li>
+        <li>Next: fuel-sheet simulations isolating mixing gained via shock-driven baroclinic stirring from simple shock compression. The validated case setup will be released openly alongside the thesis.</li>
       </ul>
       <figure class="single-fig video-fig">
         <video id="rmi-video" src="rmi_rho%20(singlemode).mp4" muted loop playsinline controls preload="metadata"
@@ -238,12 +239,12 @@
     </article>
 
     <article class="project">
-      <h3>Sinusoidal heat-shield profiles on the Orion re-entry vehicle</h3>
-      <p class="meta">AUST Applied Modelling and Simulation Lab, 2025 – present</p>
+      <h3>Aerothermodynamics of a modified re-entry vehicle heat shield</h3>
+      <p class="meta">AUST Applied Simulation and Modeling Lab (AASML), 2025 – present</p>
       <ul>
-        <li>Density-based RANS (SST <em>k</em>–ω, ANSYS Fluent) at Mach 6 and zero incidence: four sinusoidal heat shields (60&nbsp;mm amplitude, 1–4 waves) compared with the smooth baseline, extending Juhany et&nbsp;al. (2024).</li>
-        <li>Validated against wind-tunnel drag data and published shock standoff distances.</li>
-        <li>The wavy shields moved the bow shock 29–50% upstream, raised C<sub>D</sub> by 4–17%, and lowered the shield-averaged heat flux by 7–21% at a 300&nbsp;K wall.</li>
+        <li>Density-based RANS (SST <em>k</em>–ω, ANSYS Fluent) of the Orion crew module at Mach 6 with sinusoidal heat-shield profiles (60&nbsp;mm amplitude, 1–4 waves; part of a 12-case matrix), extending Juhany et&nbsp;al. (2024); validated against wind-tunnel drag data and published shock standoff distances.</li>
+        <li>Identified and corrected a reference-area error in the validation baseline, shifting the baseline C<sub>D</sub> from ~1.30 to 1.44.</li>
+        <li>Wavy shields moved the bow shock 29–50% upstream, raised C<sub>D</sub> by 4–17%, and reduced shield-averaged heat flux by 7–21% at a 300&nbsp;K wall (heat flux not yet validated against experiment).</li>
       </ul>
       <div class="figs">
         <figure><img data-src="baseline_p" alt="Static pressure contour, smooth baseline heat shield" data-zoom><figcaption>Baseline, static pressure</figcaption></figure>
@@ -252,34 +253,33 @@
         <figure><img data-src="w9_T" alt="Static temperature contour, sinusoidal heat shield W9" data-zoom><figcaption>Sinusoidal shield (W9), static temperature</figcaption></figure>
       </div>
       <p class="fig-note">Mid-plane contours at M<sub>∞</sub>&nbsp;=&nbsp;6. Select a figure to enlarge it.</p>
-      <p class="more"><a href="https://www.aasmlab.org/research/research-groups/nextgen-energy-systems-group/atmospheric-re-entry-vehicle" target="_blank" rel="noopener">Project page at AASML</a>. Conference paper under review; journal version in preparation.</p>
+      <p class="more"><a href="https://www.aasmlab.org/research/research-groups/nextgen-energy-systems-group/atmospheric-re-entry-vehicle" target="_blank" rel="noopener">Project page at AASML</a>. Accepted for presentation at BSME-ICTE 2026; journal manuscript in preparation.</p>
     </article>
 
     <article class="project">
-      <h3>Rayleigh–Taylor instability</h3>
+      <h3>Rayleigh–Taylor instability benchmark</h3>
       <p class="meta">Independent work, 2026</p>
       <ul>
-        <li>Simulated the instability between two fluids of different density under acceleration with OpenFOAM's VOF solvers.</li>
-        <li>Followed the growth of interface perturbations into mushroom-shaped structures and the developing mixing layer; post-processed in ParaView.</li>
+        <li>Simulated a two-fluid Rayleigh–Taylor instability with OpenFOAM's VOF solvers, benchmarked against the Popinet (2003) reference case.</li>
+        <li>Tracked the growth of interface perturbations into mushroom-shaped structures and the developing mixing layer; post-processed in ParaView.</li>
       </ul>
       <figure class="single-fig video-fig">
         <video id="rti-video" src="RTI.mp4" muted loop playsinline controls preload="metadata"
                aria-label="Simulation of Rayleigh–Taylor instability: interface perturbations growing into mushroom-shaped structures"></video>
         <figcaption>Rayleigh–Taylor instability simulated with OpenFOAM's VOF solver</figcaption>
       </figure>
-      <p class="more">Case files: <a href="https://github.com/prithuldas/CFD-Portfolio" target="_blank" rel="noopener">github.com/prithuldas/CFD-Portfolio</a></p>
+      <p class="more">Case files and plots: <a href="https://github.com/prithuldas/CFD-Portfolio" target="_blank" rel="noopener">github.com/prithuldas/CFD-Portfolio</a></p>
     </article>
 
     <article class="project">
-      <h3>Temperature-resolved chilled-water storage in a district cooling system</h3>
-      <p class="meta">2025 – present. Supervisor: <a href="https://www.aust.edu/mpe/faculty_member/dr_dewan_hasan_ahmed" target="_blank" rel="noopener">Prof. Dr. Dewan Hasan Ahmed</a></p>
+      <h3>Dynamic modelling of a district cooling system</h3>
+      <p class="meta">Dept. of MPE, AUST, 2025 – present. Supervisor: <a href="https://www.aust.edu/mpe/faculty_member/dr_dewan_hasan_ahmed" target="_blank" rel="noopener">Prof. Dr. Dewan Hasan Ahmed</a></p>
       <ul>
-        <li>Rebuilt a published Shanghai district cooling plant in OpenModelica, replacing its variable-level store with a temperature-resolved stratified tank from the Modelica <em>Buildings</em> library.</li>
+        <li>Rebuilt a published Shanghai district cooling plant in OpenModelica with a temperature-resolved stratified tank from the Modelica <em>Buildings</em> library.</li>
         <li>Reproduced the published storage inventory within 0.25% and showed that only about 17% of the 80,000&nbsp;m³ store takes part in the daily cycle.</li>
       </ul>
       <figure class="single-fig">
         <img data-src="DCS01" alt="District cooling system model and results" data-zoom>
-        <!-- EDIT THIS CAPTION to describe what DCS01 shows -->
         <figcaption>District cooling system model in OpenModelica</figcaption>
       </figure>
     </article>
@@ -288,43 +288,40 @@
   <section id="publications" aria-labelledby="pubs-h">
     <h2 id="pubs-h">Publications</h2>
 
-    <p class="pub-group">Under review</p>
-    <ol class="pubs">
-      <li><span class="me">P. Das</span>, A.&nbsp;J. Chowdhury, A.&nbsp;R. Alif, M.&nbsp;L. Chowdhury, N.&nbsp;F. Ifraj. <span class="pub-title">Effects of a parametric sinusoidal heat-shield profile on the aerodynamic and aerothermodynamic characteristics of the Orion reentry vehicle.</span> <span class="pub-venue">Submitted to BSME-ICTE 2026, BUET, Dhaka.</span></li>
-      <li><span class="me">P. Das</span>, M.&nbsp;N. Irfan, T. Rahman, H. Mahmud, D.&nbsp;H. Ahmed. <span class="pub-title">Effect of temperature-resolved sizing of chilled-water storage in a district cooling system.</span> <span class="pub-venue">Submitted to BSME-ICTE 2026, BUET, Dhaka.</span></li>
-    </ol>
-
     <p class="pub-group">Conference presentations</p>
-    <ol class="pubs" start="3" style="counter-reset: pub 2;">
-      <li><span class="me">P. Das</span>, M.&nbsp;N. Irfan, S. Subah, M.&nbsp;S.&nbsp;H. Chowdhury. <span class="pub-title">Aerodynamic comparison analysis of conic rocket with sounder fin, shark-caved fin, straight fin, trapezoidal fin in subsonic flow.</span> <span class="pub-venue">ICMEAS 2025, MIST, Dhaka, July 2025.</span></li>
-      <li><span class="me">P. Das</span>, A.&nbsp;S.&nbsp;M.&nbsp;T. Imam, A.&nbsp;F.&nbsp;M.&nbsp;F. Rahman, S. Subah, N.&nbsp;H. Siam, M.&nbsp;F. Riyad. <span class="pub-title">Experimental performance evaluation of an earth tunnel heat exchanger (ETHX) system for space cooling and heating in Bangladesh.</span> <span class="pub-venue">APMEE 2025, IEB, Dhaka, December 2025.</span></li>
+    <ol class="pubs">
+      <li><span class="me">P. Das</span>, A.&nbsp;J. Chowdhury, A.&nbsp;R. Alif, M.&nbsp;L. Chowdhury, N.&nbsp;F. Ifraj. <span class="pub-title">Effects of a Parametric Sinusoidal Heat-Shield Profile on the Aerodynamic and Aerothermodynamic Characteristics of the Orion Reentry Vehicle.</span> <span class="pub-venue">Accepted for presentation at the 10th BSME International Conference on Thermal Engineering (BSME-ICTE 2026), BUET, Dhaka, Bangladesh, 2026.</span></li>
+      <li><span class="me">P. Das</span>, M.&nbsp;N. Irfan, S. Subah, M.&nbsp;S.&nbsp;H. Chowdhury. <span class="pub-title">Aerodynamic Comparison Analysis of Conic Rocket with Sounder Fin, Shark-Caved Fin, Straight Fin, Trapezoidal Fin in Subsonic Flow.</span> <span class="pub-venue">3rd International Conference on Mechanical Engineering and Applied Sciences (ICMEAS 2025), MIST, Dhaka, Bangladesh, July 2025.</span></li>
+      <li><span class="me">P. Das</span>, A.&nbsp;S.&nbsp;M.&nbsp;T. Imam, A.&nbsp;F.&nbsp;M.&nbsp;F. Rahman, S. Subah, N.&nbsp;H. Siam, M.&nbsp;F. Riyad. <span class="pub-title">Experimental Performance Evaluation of an Earth Tunnel Heat Exchanger (ETHX) System for Space Cooling and Heating in Bangladesh.</span> <span class="pub-venue">6th Annual Paper Meet on Electrical Engineering (APMEE 2025), Institution of Engineers, Bangladesh (IEB), Dhaka, Bangladesh, Dec. 2025.</span></li>
     </ol>
   </section>
 
   <section id="skills" aria-labelledby="skills-h">
-    <h2 id="skills-h">Skills</h2>
+    <h2 id="skills-h">Technical skills</h2>
     <dl class="skills">
-      <dt>CFD and simulation</dt><dd>OpenFOAM (rhoCentralFoam, VOF solvers), ANSYS Fluent and Workbench, OpenModelica, structured and unstructured meshing</dd>
+      <dt>CFD &amp; simulation</dt><dd>OpenFOAM (<em>detonationFoam</em>, <em>rhoCentralFoam</em>, VOF solvers), ANSYS Fluent and Workbench, OpenModelica; structured and unstructured meshing</dd>
       <dt>Programming</dt><dd>Python (NumPy, SciPy, Matplotlib), MATLAB, C</dd>
-      <dt>Visualisation and CAD</dt><dd>ParaView, CFD-Post, SolidWorks</dd>
-      <dt>Writing</dt><dd>LaTeX for papers, reports and presentations</dd>
+      <dt>Tools</dt><dd>Linux (Ubuntu, WSL2), Docker, Git, LaTeX, Zotero, Microsoft Office</dd>
+      <dt>Viz &amp; CAD</dt><dd>ParaView, CFD-Post, SolidWorks</dd>
     </dl>
   </section>
 
   <section id="education" aria-labelledby="edu-h">
-    <h2 id="edu-h">Education and service</h2>
+    <h2 id="edu-h">Education and leadership</h2>
     <div class="entry-block">
-      <div class="entry"><h3>BSc in Mechanical Engineering</h3><span class="when">2023 – 2027 (expected)</span></div>
-      <p class="meta">Ahsanullah University of Science and Technology, Dhaka</p>
+      <div class="entry"><h3>B.Sc. in Mechanical Engineering</h3><span class="when">May 2023 – June 2027 (expected)</span></div>
+      <p class="meta">Dept. of Mechanical and Production Engineering (MPE), Ahsanullah University of Science and Technology (AUST) · CGPA: 3.31/4.00 (through 4th Year, 1st Semester)</p>
+      <p class="coursework">Relevant coursework: Fluid Mechanics, Heat and Mass Transfer, Thermodynamics, Multivariable Calculus, Differential Equations, Linear Algebra, Engineering Mathematics, Programming (C).</p>
     </div>
     <div class="entry-block">
-      <div class="entry"><h3>Co-founder, AUST Applied Modelling and Simulation Lab</h3><span class="when">2025 – present</span></div>
-      <p class="meta"><a href="https://www.aasmlab.org/" target="_blank" rel="noopener">aasmlab.org</a></p>
-      <p>A student-run modelling and simulation research group, advised by faculty and open to all students in the department. We run workshops on computational methods and graduate-school preparation, and mentor junior students in ANSYS Fluent, meshing and technical writing.</p>
+      <div class="entry"><h3>Co-Founder, AUST Applied Simulation and Modeling Lab (AASML)</h3><span class="when">September 2025 – present</span></div>
+      <p class="meta"><a href="https://www.aasmlab.org/" target="_blank" rel="noopener">aasmlab.org</a> · Dhaka, Bangladesh</p>
+      <p>Co-founded a student-run, faculty-advised modelling and simulation research group open to all department students. Organised workshops and webinars on computational research methods and graduate-school preparation, and mentor junior students in ANSYS Fluent, meshing, and technical writing.</p>
     </div>
     <div class="entry-block">
-      <div class="entry"><h3>Additional Secretary, IMechE AUST Student Chapter</h3><span class="when">2026 – present</span></div>
-      <p>Organised <a href="https://www.facebook.com/share/p/1DuYH6hJbx/" target="_blank" rel="noopener">Mechnoverse: Beyond Gears and Gravity</a> (August 2026), a national event that brought internationally recognised student engineering teams to AUST for an exhibition, a business case competition and a panel discussion in which the teams spoke about their work. Lead the communication team and manage sponsor relations.</p>
+      <div class="entry"><h3>Additional Secretary, IMechE AUST Student Chapter</h3><span class="when">July 2026 – present</span></div>
+      <p class="meta">Dhaka, Bangladesh</p>
+      <p>Lead the communication team and manage sponsor relations; organised <a href="https://www.facebook.com/share/p/1DuYH6hJbx/" target="_blank" rel="noopener">Mechnoverse: Beyond Gears and Gravity</a> (August 2026), a national engineering event bringing student engineering teams to AUST for an exhibition, business case competition, and panel discussion.</p>
     </div>
   </section>
 
@@ -332,8 +329,8 @@
 
 <footer id="contact">
   <div class="wrap">
-    <p>Contact: <a href="mailto:prithuldas25@gmail.com">prithuldas25@gmail.com</a>. Dhaka, Bangladesh (GMT+6).</p>
-    <p>Last updated October 2026.</p>
+    <p>Contact: <a href="mailto:prithuldas25@gmail.com">prithuldas25@gmail.com</a> · (+880) 1812-901791 · Dhaka, Bangladesh (GMT+6).</p>
+    <p>Last updated December 2026.</p>
   </div>
 </footer>
 
@@ -387,8 +384,6 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
   // Hero background: faint streamlines past a blunt body with a detached bow shock.
-  // Upstream of the shock the streamlines are straight; behind it they follow the
-  // potential flow around the body. Lines draw in once; a few tracers then drift slowly.
   (function () {
     const cv = document.getElementById('flow');
     const ctx = cv.getContext('2d');
