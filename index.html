@@ -216,7 +216,7 @@
       <li><time>2026</time><span>Paper on parametric sinusoidal heat-shield profiles for the Orion re-entry vehicle accepted for presentation at the 10th BSME International Conference on Thermal Engineering (BSME-ICTE 2026), BUET.</span></li>
       <li><time>Aug 2026</time><span>Organised <a href="https://www.facebook.com/share/p/1DuYH6hJbx/" target="_blank" rel="noopener">Mechnoverse: Beyond Gears and Gravity</a>, a national engineering event hosted by the IMechE AUST Student Chapter.</span></li>
       <li><time>Jul 2026</time><span>Started undergraduate thesis on instability-driven mixing in supersonic flows, supervised by Prof. Dr. Fazlar Rahman, and took on the role of Additional Secretary at IMechE AUST Student Chapter.</span></li>
-      <li><time>Dec 2025</time><span>Presented earth-tunnel heat exchanger measurements at APMEE 2025, Institution of Engineers, Bangladesh (IEB).</span></li>
+      <li><time>Dec 2025</time><span>Co-authored (as first author) an experimental study on an earth-tunnel heat exchanger (ETHX) system for APMEE 2025, Institution of Engineers, Bangladesh (IEB).</span></li>
       <li><time>Sep 2025</time><span>Co-founded the AUST Applied Simulation and Modeling Lab (AASML).</span></li>
     </ul>
   </section>
@@ -339,3 +339,254 @@
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
+
+<script>
+  // Nav hairline appears once the page scrolls.
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  // Images sit next to index.html; try .png, then .jpg, then .jpeg; hide if none exists.
+  const EXTS = ['.png', '.jpg', '.jpeg'];
+  function loadImg(el, name) {
+    let i = 0;
+    el.onerror = () => {
+      i++;
+      if (i < EXTS.length) el.src = encodeURI(name + EXTS[i]);
+      else { el.onerror = null; el.closest('figure').classList.add('img-missing'); }
+    };
+    el.src = encodeURI(name + EXTS[0]);
+  }
+  document.querySelectorAll('img[data-src]').forEach(el => loadImg(el, el.dataset.src));
+
+  // RTI video: plays (muted) only while on screen; hidden if the file is missing.
+  const vid = document.getElementById('rti-video');
+  if (vid) {
+    vid.addEventListener('error', () => vid.closest('figure').classList.add('img-missing'));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { e.isIntersecting ? vid.play().catch(() => {}) : vid.pause(); },
+                               { threshold: 0.5 }).observe(vid);
+    }
+  }
+
+  // RMI video: same behaviour as the RTI video.
+  const rmiVid = document.getElementById('rmi-video');
+  if (rmiVid) {
+    rmiVid.addEventListener('error', () => rmiVid.closest('figure').classList.add('img-missing'));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { e.isIntersecting ? rmiVid.play().catch(() => {}) : rmiVid.pause(); },
+                               { threshold: 0.5 }).observe(rmiVid);
+    }
+  }
+
+  // Lightbox.
+  const lb = document.getElementById('lightbox');
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (t.matches('img[data-zoom]') && t.src) { lb.firstElementChild.src = t.src; lb.firstElementChild.alt = t.alt; lb.classList.add('open'); }
+    else if (lb.contains(t)) lb.classList.remove('open');
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  // Hero background: Hypersonic blunt-body re-entry flow (capsule heat-shield profile).
+  // Features a detached hyperbolic bow shock, subtle shock-layer glow, deflected streamlines
+  // wrapping around the forebody shoulder into the wake, faint Mach lines, and fluid tracers
+  // with motion trails that decelerate across the shock.
+  (function () {
+    const cv = document.getElementById('flow');
+    const ctx = cv.getContext('2d');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W, H, dpr, lines = [], shock = [], capsulePath = null, tracers = [], body, t0 = null;
+
+    function build() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const wide = W >= 720;
+      const R = Math.min(H * 0.21, wide ? 145 : 75);
+      // Position the blunt forebody near the right edge of the hero
+      body = { x: wide ? W - R * 0.35 : W + R * 0.45, y: H * 0.54, R };
+
+      // Detached hyperbolic bow shock ahead of the spherical-cap heat shield
+      const standoff = R * 0.30, curv = R * 1.55, slope = 0.48;
+      const shockX = y => {
+        const s = (y - body.y) / curv;
+        return body.x - R - standoff - curv * slope * (Math.sqrt(1 + s * s) - 1);
+      };
+
+      // Smooth potential-like deflection around a blunt forebody with wake expansion
+      const vel = (x, y) => {
+        const dx = x - body.x, dy = y - body.y;
+        const r2 = dx * dx + dy * dy, R2 = R * R;
+        // Blend cylinder doublet with slight aft-body wake convergence
+        const u = 1.02 - R2 * (dx * dx - dy * dy) / (r2 * r2);
+        const v = -2.08 * R2 * dx * dy / (r2 * r2) - (dx > 0 ? 0.08 * (dy / R) * Math.exp(-dx / (R * 1.5)) : 0);
+        return [u, v];
+      };
+
+      lines = [];
+      const n = wide ? 28 : 16;
+      for (let k = 0; k <= n; k++) {
+        const y0 = (k + 0.5) * H / (n + 1);
+        if (Math.abs(y0 - body.y) < R * 0.05) continue;
+        const pts = [];
+        let x = 0, y = y0;
+        const xs = shockX(y0);
+
+        // Freestream: straight horizontal path up to the bow shock
+        while (x < xs && x < W) {
+          pts.push({ x, y, post: false });
+          x += 6;
+        }
+        if (xs < W) pts.push({ x: xs, y, post: true });
+
+        // Post-shock: streamlines deflect around the heat shield and expand aft
+        x = Math.max(xs, 0);
+        for (let i = 0; i < 950 && x < W + 15; i++) {
+          const [u, v] = vel(x, y), m = Math.hypot(u, v) || 1;
+          x += 4 * u / m; y += 4 * v / m;
+          // Stop if streamline hits the blunt forebody boundary
+          if (x < body.x + R * 0.15 && Math.hypot(x - body.x, y - body.y) < R * 1.015) break;
+          pts.push({ x, y, post: true });
+        }
+        if (pts.length > 2) lines.push(pts);
+      }
+
+      shock = [];
+      for (let y = -20; y <= H + 20; y += 3) shock.push({ x: shockX(y), y });
+
+      // Build re-entry capsule cross-section path (spherical heat shield + conical backshell)
+      capsulePath = new Path2D();
+      const shoulderAngle = 0.44 * Math.PI;
+      capsulePath.arc(body.x, body.y, R, Math.PI - shoulderAngle, Math.PI + shoulderAngle, false);
+      const sx = body.x + R * Math.cos(Math.PI + shoulderAngle);
+      const syTop = body.y + R * Math.sin(Math.PI + shoulderAngle);
+      const syBot = body.y + R * Math.sin(Math.PI - shoulderAngle);
+      capsulePath.lineTo(sx + R * 1.35, syTop + R * 0.42);
+      capsulePath.lineTo(sx + R * 1.35, syBot - R * 0.42);
+      capsulePath.closePath();
+
+      tracers = still ? [] : Array.from({ length: wide ? 18 : 10 }, () => ({
+        line: Math.floor(Math.random() * lines.length),
+        s: Math.random(),
+        baseSpeed: 0.0014 + Math.random() * 0.0008
+      }));
+    }
+
+    function drawStreamlines(pts, frac) {
+      const last = Math.max(1, Math.floor(pts.length * frac));
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < last; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
+    }
+
+    function draw(ts) {
+      if (t0 === null) t0 = ts;
+      const frac = still ? 1 : Math.min(1, (ts - t0) / 1600);
+      const ease = 1 - Math.pow(1 - frac, 3);
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Subtle compressed shock-layer thermal/pressure gradient ahead of the nose
+      const grad = ctx.createRadialGradient(
+        body.x - body.R * 0.85, body.y, body.R * 0.1,
+        body.x - body.R * 0.85, body.y, body.R * 1.35
+      );
+      grad.addColorStop(0, `rgba(35, 57, 91, ${0.11 * ease})`);
+      grad.addColorStop(0.55, `rgba(74, 100, 137, ${0.04 * ease})`);
+      grad.addColorStop(1, 'rgba(35, 57, 91, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Faint Mach characteristic lines in the outer supersonic field
+      ctx.save();
+      ctx.strokeStyle = `rgba(35, 57, 91, ${0.04 * ease})`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 6]);
+      const machAngle = 0.34;
+      for (let offset = -H; offset < W; offset += 95) {
+        ctx.beginPath();
+        ctx.moveTo(offset, 0);
+        ctx.lineTo(offset + H * Math.tan(machAngle), H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 3. Streamlines
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(35, 57, 91, 0.085)';
+      lines.forEach(p => drawStreamlines(p, ease));
+
+      // 4. Detached bow shock wave (double-layered crisp shock front)
+      ctx.save();
+      ctx.strokeStyle = `rgba(35, 57, 91, ${0.09 * ease})`;
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      shock.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x + 2, pt.y) : ctx.lineTo(pt.x + 2, pt.y));
+      ctx.stroke();
+
+      ctx.strokeStyle = `rgba(35, 57, 91, ${0.28 * ease})`;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      shock.forEach((pt, i) => i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+      ctx.stroke();
+      ctx.restore();
+
+      // 5. Re-entry capsule body silhouette
+      if (capsulePath) {
+        ctx.fillStyle = '#f4f6f8';
+        ctx.fill(capsulePath);
+        ctx.strokeStyle = `rgba(35, 57, 91, ${0.22 * ease})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke(capsulePath);
+      }
+
+      // 6. Fluid particle tracers with trailing wakes (decelerate inside the shock layer)
+      if (frac >= 0.85) {
+        const alpha = Math.min(1, (frac - 0.85) / 0.15);
+        tracers.forEach(tr => {
+          const p = lines[tr.line];
+          if (!p || p.length < 4) return;
+          const idx = Math.floor(tr.s * (p.length - 1));
+          const curr = p[idx];
+          // Slow down post-shock to reflect subsonic/transonic compression behind a bow shock
+          const localSpeed = curr.post ? tr.baseSpeed * 0.58 : tr.baseSpeed;
+          tr.s += localSpeed;
+          if (tr.s >= 1) {
+            tr.s = 0;
+            tr.line = Math.floor(Math.random() * lines.length);
+          }
+
+          // Draw subtle streamline wake behind each tracer
+          const tailLen = curr.post ? 6 : 10;
+          const startIdx = Math.max(0, idx - tailLen);
+          ctx.beginPath();
+          ctx.moveTo(p[startIdx].x, p[startIdx].y);
+          for (let j = startIdx + 1; j <= idx; j++) ctx.lineTo(p[j].x, p[j].y);
+          ctx.strokeStyle = `rgba(35, 57, 91, ${0.22 * alpha})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          // Tracer head
+          ctx.beginPath();
+          ctx.arc(curr.x, curr.y, 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(35, 57, 91, ${0.42 * alpha})`;
+          ctx.fill();
+        });
+      }
+
+      if (!still) requestAnimationFrame(draw);
+    }
+
+    build();
+    let rt;
+    addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => { build(); if (still) draw(0); }, 150);
+    });
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
